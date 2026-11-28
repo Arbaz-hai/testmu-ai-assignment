@@ -1,0 +1,18 @@
+{
+  "commit_id": "a37ac303-78dd-4e2a-ad07-c3876a29130c",
+  "test_id": "696e0dfd-d952-4da7-8f23-e97ca328c66a",
+  "testcase_id": "01M8GTWYZNZMFRXK2Y328D3SM0",
+  "project_id": "01M8EWYRSXDRGA2A6S3DZVQ0CW",
+  "folder_id": "01M8EWZ0F5Q3YG1T2BF36VN42P",
+  "org_id": "3455577",
+  "session_name": "submit-the-form-with-valid",
+  "executions": [
+    {
+      "execution_id": "44450a56-5c91-4089-a838-adcb1ae44a83",
+      "run_kind": "author",
+      "status": "passed",
+      "valid": true,
+      "at": "2026-11-28T10:26:09.617Z"
+    }
+  ]
+}
