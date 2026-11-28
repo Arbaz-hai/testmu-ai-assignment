@@ -52,6 +52,10 @@ The saved suite is in `generated-tests/form-submission-and-validation-52178/`.
 | Scenario 3 | Passed | https://test-manager.lambdatest.com/projects/01M8EWYRSXDRGA2A6S3DZVQ0CW/test-cases/01M8GT5645CC0BV72RSB4WKPTG/dashboard/share/US_0KCSRS2N2M9VQ9J4PV1WEW5TA0XXYLTGKZDA8TZIKA7HGGTL3HWTXC6607PX9DG2?type=summary&agentView=true&fqdn=summary-page |
 | Generated test | Passed | https://test-manager.lambdatest.com/projects/01M8EWYRSXDRGA2A6S3DZVQ0CW/test-cases/01M8GTWYZNZMFRXK2Y328D3SM0/dashboard/share/US_SXWHMGSOEUDCOYC6UB8VBIUP1AQ3PLMLSTR92J7KM57QM3SWXZIMLMXCFDL5QPV2?type=summary&agentView=true&fqdn=summary-page |
 
+## Screenshots
+
+- [Scenario 2 - Test Manager Result](screenshots/scenario2-test-manager-result.png)
+
 ## Security
 
 `variables.local.json` contains only dummy test values and is excluded by
