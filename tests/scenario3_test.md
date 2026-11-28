@@ -4,6 +4,25 @@ url: https://kaneai-playground.lambdatest.io
 
 # Scenario 3 - DevTools Assertions
 
+## Test Metadata
+- **Test ID:** S3-DEV-001
+- **Priority:** Critical
+- **Type:** Negative UI / Positive UI / DevTools
+- **Precondition:** KaneAI Playground accessible; form fields are clear
+- **Data:** Dummy email and secret only
+
+## Objective
+Verify empty-form validation, valid-form submission, network health, and
+browser console health in one end-to-end test.
+
+## Data
+- `tester_email`: {{tester_email}}
+- `tester_secret`: {{tester_secret}} (secret)
+
+## Precondition
+Open the KaneAI Playground and ensure the form is visible.
+Start with both form fields cleared.
+
 ## Open Playground
 @import ../helpers/open_playground.md
 
@@ -11,30 +30,41 @@ url: https://kaneai-playground.lambdatest.io
 Reload or return to the main https://kaneai-playground.lambdatest.io page.
 Locate the Playground form and make sure it is visible.
 Leave all fields empty.
-Click Submit.
+Click Submit once.
+Wait for the validation dialog to become visible.
 
 ## Validate Error Dialog Title
-While the validation dialog is open, verify that the dialog title is
-"Required Fields Missing".
-
-## Validate Error Dialog Message
-While the validation dialog is still open, verify that the dialog message is
-"Please enter both email and password."
+@import ../helpers/assert_dialog.md
 
 ## Close Error Dialog
-Click OK to close the validation dialog.
+@import ../helpers/close_validation_dialog.md
 
 ## Fill Required Fields
-Fill the email field with {{tester_email}}.
-Fill the password field with {{tester_secret}}.
+@import ../helpers/fill_valid_form.md
 
 ## Submit Valid Form
-Click Submit and verify that the success confirmation appears.
+Click Submit once and verify that the success confirmation appears.
+Ensure the confirmation is not the prior validation dialog.
 
 ## Network Assertion
-Using the DevTools network records, verify that no network or API request
-during this test returned a 5xx HTTP status code.
+@import ../helpers/assert_devtools.md
 
-## Console Assertion
-Using the DevTools console records, verify that no browser console errors
-occurred during this test.
+## Expected Result
+The empty form is rejected with the exact title and message. A valid submission
+succeeds. The test records zero 5xx network responses and zero console errors.
+
+## Pass Criteria
+| Check | Expected result |
+|---|---|
+| Empty submission | Rejected; validation dialog is displayed |
+| Dialog title | `Required Fields Missing` |
+| Dialog message | `Please enter both email and password.` |
+| Valid submission | Success confirmation is displayed |
+| Network responses | 0 status codes in the 500-599 range |
+| Console | 0 browser error entries |
+
+## Failure Criteria
+- Submission occurs without required values.
+- Dialog title or message differs from the live UI text.
+- Success confirmation appears for the empty form.
+- Any 5xx response or browser console error is recorded.

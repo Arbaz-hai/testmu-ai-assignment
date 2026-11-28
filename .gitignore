@@ -2,3 +2,7 @@ variables.local.json
 .env
 .env.*
 node_modules/
+.testmuai/evidence/
+**/.internal/
+*.log
+*.tmp

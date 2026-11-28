@@ -1,0 +1,12 @@
+{
+  "tester_name": {
+    "value": "Test User"
+  },
+  "tester_email": {
+    "value": "tester@example.com"
+  },
+  "tester_secret": {
+    "value": "DemoPassword123!",
+    "secret": true
+  }
+}
